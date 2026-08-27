@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="man" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E60012"/>
+      <stop offset="100%" stop-color="#9C000C"/>
+    </linearGradient>
+    <linearGradient id="vien" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a4a4a"/>
+      <stop offset="100%" stop-color="#222222"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#fafafa"/>
+  <path d="M183 208 L217 208 L249 234 L151 234 Z" fill="#3a3a3a"/>
+  <rect x="146" y="234" width="109" height="7" rx="3.5" fill="#2a2a2a"/>
+  <rect x="76" y="64" width="247" height="143" rx="7" fill="url(#vien)"/>
+  <rect x="84" y="72" width="233" height="129" rx="3" fill="url(#man)"/>
+  <text x="200" y="136" font-family="Helvetica,Arial,sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">TCL</text>
+  <text x="200" y="160" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#ffffff" opacity="0.85" text-anchor="middle">50&quot; &#183; 4K</text>
+  <circle cx="200" cy="204" r="2" fill="#7cf27c" opacity="0.9"/>
+</svg>

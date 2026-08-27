@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="man" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1428A0"/>
+      <stop offset="100%" stop-color="#0B1A6B"/>
+    </linearGradient>
+    <linearGradient id="vien" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a4a4a"/>
+      <stop offset="100%" stop-color="#222222"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#fafafa"/>
+  <path d="M178 226 L222 226 L262 252 L138 252 Z" fill="#3a3a3a"/>
+  <rect x="131" y="252" width="137" height="7" rx="3.5" fill="#2a2a2a"/>
+  <rect x="44" y="46" width="312" height="181" rx="7" fill="url(#vien)"/>
+  <rect x="51" y="52" width="298" height="167" rx="3" fill="url(#man)"/>
+  <text x="200" y="136" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">SAMSUNG</text>
+  <text x="200" y="160" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#ffffff" opacity="0.85" text-anchor="middle">75&quot; &#183; 8K</text>
+  <circle cx="200" cy="223" r="2" fill="#7cf27c" opacity="0.9"/>
+</svg>

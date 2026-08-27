@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<title>Báo cáo giữa kỳ — Website bán tivi</title>
+<style>
+@page { size: A4; margin: 2.5cm 2cm 2cm 3cm; }
+body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.55;
+       color: #000; max-width: 20cm; margin: 0 auto; padding: 1cm; }
+h1 { font-size: 20pt; text-align: center; margin: 0 0 6pt; }
+h2 { font-size: 16pt; margin: 22pt 0 8pt; padding-bottom: 4pt; border-bottom: 1.5pt solid #333;
+     page-break-after: avoid; }
+h3 { font-size: 14pt; margin: 16pt 0 6pt; page-break-after: avoid; }
+h4 { font-size: 13pt; margin: 12pt 0 5pt; page-break-after: avoid; }
+p  { margin: 0 0 8pt; text-align: justify; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 22pt; }
+li { margin-bottom: 4pt; }
+table { border-collapse: collapse; width: 100%; margin: 10pt 0 14pt;
+        font-size: 11pt; page-break-inside: avoid; }
+th, td { border: 0.75pt solid #666; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #e8e8e8; font-weight: bold; }
+pre { background: #f5f5f5; border: 0.75pt solid #ccc; padding: 8pt 10pt; margin: 8pt 0 12pt;
+      font-family: "Courier New", Courier, monospace; font-size: 9.5pt; line-height: 1.35;
+      white-space: pre-wrap; page-break-inside: avoid; }
+code { font-family: "Courier New", Courier, monospace; font-size: 10.5pt;
+       background: #f0f0f0; padding: 0 2pt; }
+pre code { background: none; padding: 0; font-size: 9.5pt; }
+hr { border: 0; border-top: 0.75pt solid #999; margin: 14pt 0; }
+em { font-style: italic; color: #444; }
+</style></head><body>
+<h1 id="bao-cao-bai-kiem-tra-giua-ky">BÁO CÁO BÀI KIỂM TRA GIỮA KỲ</h1>
+<h2 id="mon-lap-trinh-web">MÔN: LẬP TRÌNH WEB</h2>
+<h3 id="e-tai-xay-dung-website-ban-tivi">Đề tài: Xây dựng website bán tivi</h3>
+<hr>
+<p><strong>Sinh viên thực hiện:</strong> <em>(điền họ tên)</em></p>
+<p><strong>Mã sinh viên:</strong> <em>(điền MSSV)</em></p>
+<p><strong>Lớp:</strong> <em>(điền lớp)</em></p>
+<p><strong>Giảng viên hướng dẫn:</strong> <em>(điền tên giảng viên)</em></p>
+<p><strong>Công nghệ sử dụng:</strong> PHP 8.3 (thuần, không framework) + MySQL 8.0</p>
+<p><strong>Ngày hoàn thành:</strong> <em>(điền ngày)</em></p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="muc-luc">MỤC LỤC</h2>
+<ol>
+<li>Giới thiệu đề tài</li>
+<li>Phân tích yêu cầu</li>
+<li>Thiết kế cơ sở dữ liệu</li>
+<li>Thiết kế kiến trúc và cấu trúc thư mục</li>
+<li>Luồng hoạt động của website</li>
+<li>Cách triển khai project</li>
+<li>Kết quả chạy chương trình</li>
+<li>Phân tích các đoạn code chính</li>
+<li>Kiểm thử</li>
+<li>Hạn chế và hướng phát triển</li>
+<li>Kết luận</li>
+<li>Tài liệu tham khảo</li>
+<li>Link code</li>
+</ol>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="1-gioi-thieu-e-tai">1. GIỚI THIỆU ĐỀ TÀI</h2>
+<h3 id="11-boi-canh">1.1. Bối cảnh</h3>
+<p>Thương mại điện tử tại Việt Nam tăng trưởng nhanh, và mặt hàng điện máy — trong đó tivi là sản phẩm chủ lực — được mua sắm trực tuyến ngày càng nhiều. Người mua tivi thường so sánh nhiều yếu tố trước khi quyết định: thương hiệu, kích thước màn hình, độ phân giải, giá và mức khuyến mại. Một website bán tivi vì vậy cần trình bày rõ các thông số này và cho phép người dùng lọc, so sánh nhanh.</p>
+<p>Về phía cửa hàng, nhu cầu tối thiểu là quản lý được danh mục sản phẩm (thêm mẫu mới, cập nhật giá, ngừng bán mẫu cũ) và ghi nhận được đơn hàng khách đặt để xử lý.</p>
+<h3 id="12-muc-tieu">1.2. Mục tiêu</h3>
+<p>Bài kiểm tra giữa kỳ đặt ra ba mục tiêu cụ thể:</p>
+<ol>
+<li>Xây dựng cơ sở dữ liệu gồm ba bảng: sản phẩm, hóa đơn và chi tiết đơn hàng.</li>
+<li>Xây dựng giao diện cho trang chủ (home) và trang giỏ hàng, phục vụ nhu cầu bán hàng.</li>
+<li>Xây dựng chức năng thêm, sửa, xóa sản phẩm.</li>
+</ol>
+<p>Ngoài ba mục tiêu bắt buộc, đề tài đặt thêm mục tiêu về chất lượng: mọi truy vấn phải chống được SQL Injection, mọi dữ liệu in ra HTML phải chống được XSS, và việc ghi đơn hàng phải đảm bảo tính toàn vẹn dữ liệu.</p>
+<h3 id="13-pham-vi">1.3. Phạm vi</h3>
+<p><strong>Trong phạm vi:</strong></p>
+<ul>
+<li>Phía khách hàng: xem danh sách tivi, tìm kiếm theo tên/mã, lọc theo thương hiệu, sắp xếp theo giá và tên, thêm sản phẩm vào giỏ, sửa số lượng, xóa khỏi giỏ, điền thông tin và đặt hàng.</li>
+<li>Phía quản trị: xem danh sách sản phẩm, tìm kiếm, thêm sản phẩm mới, sửa sản phẩm, xóa sản phẩm.</li>
+<li>Cơ sở dữ liệu: ba bảng có quan hệ khóa ngoại, kèm dữ liệu mẫu.</li>
+</ul>
+<p><strong>Ngoài phạm vi (thuộc bài tập lớn):</strong></p>
+<ul>
+<li>Đăng nhập/phân quyền cho trang quản trị.</li>
+<li>Trang chi tiết sản phẩm riêng.</li>
+<li>Quản lý đơn hàng và thống kê doanh thu.</li>
+<li>Thanh toán trực tuyến, gửi email xác nhận.</li>
+</ul>
+<h3 id="14-lua-chon-cong-nghe">1.4. Lựa chọn công nghệ</h3>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Lựa chọn</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ngôn ngữ phía server</td>
+<td>PHP 8.3</td>
+<td>Môn học yêu cầu; cú pháp <code>match</code> và toán tử <code>?:</code> của PHP 8 giúp code ngắn và rõ</td>
+</tr>
+<tr>
+<td>Cơ sở dữ liệu</td>
+<td>MySQL 8.0</td>
+<td>Phổ biến, đi kèm MAMP, hỗ trợ đầy đủ transaction với InnoDB</td>
+</tr>
+<tr>
+<td>Thư viện truy cập CSDL</td>
+<td>PDO</td>
+<td>Prepared statement thật ở phía MySQL, chống SQL Injection tự nhiên</td>
+</tr>
+<tr>
+<td>Giao diện</td>
+<td>HTML5 + CSS3 thuần</td>
+<td>Không dùng Bootstrap để thể hiện được kỹ năng CSS; giảm phụ thuộc bên ngoài</td>
+</tr>
+<tr>
+<td>Máy chủ web</td>
+<td>PHP built-in server</td>
+<td>Xem mục 6 — MAMP Apache không khởi tạo được trên máy phát triển</td>
+</tr>
+</tbody>
+</table>
+<p>Đề tài <strong>không dùng framework</strong> (Laravel, CodeIgniter…) vì mục tiêu môn học là hiểu cơ chế nền: session, truy vấn tham số hóa, transaction, chu trình request–response.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="2-phan-tich-yeu-cau">2. PHÂN TÍCH YÊU CẦU</h2>
+<h3 id="21-tac-nhan">2.1. Tác nhân</h3>
+<table>
+<thead>
+<tr>
+<th>Tác nhân</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khách hàng</td>
+<td>Người truy cập website để xem và đặt mua tivi. Không cần đăng ký tài khoản.</td>
+</tr>
+<tr>
+<td>Quản trị viên</td>
+<td>Người của cửa hàng, quản lý danh mục sản phẩm.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-chuc-nang-phia-khach-hang">2.2. Chức năng phía khách hàng</h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Chức năng</th>
+<th>Mô tả</th>
+<th>File xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KH-01</td>
+<td>Xem danh sách sản phẩm</td>
+<td>Hiển thị các tivi đang bán dạng lưới, kèm ảnh, thương hiệu, kích thước, độ phân giải, giá gốc, giá sau giảm, tồn kho</td>
+<td><code>index.php</code></td>
+</tr>
+<tr>
+<td>KH-02</td>
+<td>Tìm kiếm</td>
+<td>Tìm theo tên sản phẩm hoặc mã sản phẩm</td>
+<td><code>index.php</code></td>
+</tr>
+<tr>
+<td>KH-03</td>
+<td>Lọc theo thương hiệu</td>
+<td>Danh sách thương hiệu lấy động từ CSDL</td>
+<td><code>index.php</code></td>
+</tr>
+<tr>
+<td>KH-04</td>
+<td>Sắp xếp</td>
+<td>Mới nhất, giá tăng, giá giảm, tên A→Z</td>
+<td><code>index.php</code></td>
+</tr>
+<tr>
+<td>KH-05</td>
+<td>Thêm vào giỏ</td>
+<td>Kiểm tra sản phẩm tồn tại, đang bán, còn hàng trước khi thêm</td>
+<td><code>cart.php</code></td>
+</tr>
+<tr>
+<td>KH-06</td>
+<td>Xem giỏ hàng</td>
+<td>Bảng sản phẩm, đơn giá, số lượng, thành tiền, tổng cộng</td>
+<td><code>cart.php</code></td>
+</tr>
+<tr>
+<td>KH-07</td>
+<td>Sửa số lượng</td>
+<td>Sửa nhiều dòng cùng lúc; số lượng 0 tự xóa dòng</td>
+<td><code>cart.php</code></td>
+</tr>
+<tr>
+<td>KH-08</td>
+<td>Xóa khỏi giỏ</td>
+<td>Xóa một dòng</td>
+<td><code>cart.php</code></td>
+</tr>
+<tr>
+<td>KH-09</td>
+<td>Đặt hàng</td>
+<td>Điền họ tên, điện thoại, email, địa chỉ, ghi chú; ghi hóa đơn và trừ tồn kho</td>
+<td><code>cart.php</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-chuc-nang-phia-quan-tri">2.3. Chức năng phía quản trị</h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Chức năng</th>
+<th>Mô tả</th>
+<th>File xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QT-01</td>
+<td>Xem danh sách sản phẩm</td>
+<td>Gồm cả sản phẩm đã ẩn, kèm trạng thái</td>
+<td><code>admin/san-pham.php</code></td>
+</tr>
+<tr>
+<td>QT-02</td>
+<td>Tìm kiếm sản phẩm</td>
+<td>Theo tên, mã hoặc thương hiệu</td>
+<td><code>admin/san-pham.php</code></td>
+</tr>
+<tr>
+<td>QT-03</td>
+<td>Thêm sản phẩm</td>
+<td>10 trường dữ liệu, kiểm tra hợp lệ phía server</td>
+<td><code>admin/san-pham-form.php</code></td>
+</tr>
+<tr>
+<td>QT-04</td>
+<td>Sửa sản phẩm</td>
+<td>Dùng chung form với thêm</td>
+<td><code>admin/san-pham-form.php</code></td>
+</tr>
+<tr>
+<td>QT-05</td>
+<td>Xóa sản phẩm</td>
+<td>Xóa cứng nếu chưa bán; ẩn nếu đã có trong đơn hàng</td>
+<td><code>admin/san-pham.php</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-yeu-cau-phi-chuc-nang">2.4. Yêu cầu phi chức năng</h3>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu</th>
+<th>Cách đáp ứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCN-01</td>
+<td>Chống SQL Injection</td>
+<td>Toàn bộ truy vấn dùng PDO prepared statement với placeholder <code>?</code>. <code>ORDER BY</code> không dùng được placeholder nên whitelist bằng <code>match</code></td>
+</tr>
+<tr>
+<td>PCN-02</td>
+<td>Chống XSS</td>
+<td>Mọi giá trị in ra HTML đi qua hàm <code>e()</code> bọc <code>htmlspecialchars()</code></td>
+</tr>
+<tr>
+<td>PCN-03</td>
+<td>Toàn vẹn dữ liệu khi đặt hàng</td>
+<td>Bọc trong transaction; lỗi bất kỳ bước nào thì rollback toàn bộ</td>
+</tr>
+<tr>
+<td>PCN-04</td>
+<td>Tồn kho không âm</td>
+<td>Điều kiện <code>so_luong_ton &gt;= ?</code> đặt ngay trong câu <code>UPDATE</code></td>
+</tr>
+<tr>
+<td>PCN-05</td>
+<td>Không tạo đơn trùng khi F5</td>
+<td>Áp dụng mẫu POST-Redirect-GET</td>
+</tr>
+<tr>
+<td>PCN-06</td>
+<td>Tiền không sai số</td>
+<td>Lưu tiền bằng <code>BIGINT</code> đơn vị đồng, tính giảm giá bằng <code>intdiv()</code></td>
+</tr>
+<tr>
+<td>PCN-07</td>
+<td>Không lộ thông tin hệ thống khi lỗi</td>
+<td>Thông báo lỗi CSDL chỉ ghi vào log, người dùng thấy thông báo chung</td>
+</tr>
+<tr>
+<td>PCN-08</td>
+<td>Giao diện dùng được trên điện thoại</td>
+<td>CSS có media query cho màn hình dưới 720px</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-rang-buoc-nghiep-vu">2.5. Ràng buộc nghiệp vụ</h3>
+<ol>
+<li>Giá lưu theo đơn vị <strong>đồng</strong>, là số nguyên không âm.</li>
+<li>Giảm giá là phần trăm, giá trị từ 0 đến 100.</li>
+<li>Mã sản phẩm là <strong>duy nhất</strong> trong toàn hệ thống.</li>
+<li>Chỉ sản phẩm có <code>trang_thai = 1</code> và <code>so_luong_ton &gt; 0</code> mới được thêm vào giỏ.</li>
+<li>Số điện thoại phải gồm đúng 10 số và bắt đầu bằng <code>0</code>.</li>
+<li>Đơn giá ghi trong chi tiết đơn hàng là giá <strong>tại thời điểm đặt</strong>, không thay đổi khi cửa hàng đổi giá sau này.</li>
+</ol>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="3-thiet-ke-co-so-du-lieu">3. THIẾT KẾ CƠ SỞ DỮ LIỆU</h2>
+<h3 id="31-mo-hinh-quan-he">3.1. Mô hình quan hệ</h3>
+<p>Cơ sở dữ liệu <code>tivi_db</code> gồm ba bảng theo đúng yêu cầu đề bài:</p>
+<pre><code>┌─────────────────────┐
+│      san_pham       │
+│─────────────────────│
+│ id            (PK)  │
+│ ma_sp         (UQ)  │
+│ ten_sp              │
+│ thuong_hieu         │
+│ kich_thuoc          │
+│ do_phan_giai        │
+│ gia                 │
+│ giam_gia            │
+│ so_luong_ton        │
+│ hinh_anh            │
+│ mo_ta               │
+│ trang_thai          │
+│ ngay_tao            │
+└──────────┬──────────┘
+           │ 1
+           │
+           │ N
+┌──────────┴────────────────┐          ┌─────────────────────┐
+│    chi_tiet_don_hang      │  N    1  │      hoa_don        │
+│───────────────────────────│──────────│─────────────────────│
+│ id                  (PK)  │          │ id            (PK)  │
+│ hoa_don_id     (FK)───────┼─────────▶│ ma_hd         (UQ)  │
+│ san_pham_id    (FK)       │          │ ho_ten              │
+│ so_luong                  │          │ dien_thoai          │
+│ don_gia                   │          │ email               │
+│ thanh_tien                │          │ dia_chi             │
+└───────────────────────────┘          │ ghi_chu             │
+                                       │ tong_tien           │
+                                       │ trang_thai          │
+                                       │ ngay_dat            │
+                                       └─────────────────────┘
+</code></pre>
+<p>Quan hệ:</p>
+<ul>
+<li>Một <strong>hóa đơn</strong> có nhiều <strong>chi tiết đơn hàng</strong> (1–N). Xóa hóa đơn thì các dòng chi tiết bị xóa theo (<code>ON DELETE CASCADE</code>).</li>
+<li>Một <strong>sản phẩm</strong> xuất hiện trong nhiều <strong>chi tiết đơn hàng</strong> (1–N). Không cho xóa sản phẩm đang được tham chiếu (khóa ngoại mặc định <code>RESTRICT</code>).</li>
+</ul>
+<h3 id="32-bang-san_pham">3.2. Bảng <code>san_pham</code></h3>
+<p>Lưu danh mục tivi của cửa hàng.</p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Kiểu</th>
+<th>Null</th>
+<th>Khóa</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>int</code></td>
+<td>Không</td>
+<td>PK, tự tăng</td>
+<td>Khóa chính nội bộ</td>
+</tr>
+<tr>
+<td><code>ma_sp</code></td>
+<td><code>varchar(20)</code></td>
+<td>Không</td>
+<td>UNIQUE</td>
+<td>Mã sản phẩm hiển thị cho khách, vd <code>TV001</code></td>
+</tr>
+<tr>
+<td><code>ten_sp</code></td>
+<td><code>varchar(200)</code></td>
+<td>Không</td>
+<td></td>
+<td>Tên đầy đủ</td>
+</tr>
+<tr>
+<td><code>thuong_hieu</code></td>
+<td><code>varchar(50)</code></td>
+<td>Không</td>
+<td>INDEX</td>
+<td>Samsung, LG, Sony, TCL, Casper…</td>
+</tr>
+<tr>
+<td><code>kich_thuoc</code></td>
+<td><code>int unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Đường chéo màn hình, đơn vị inch</td>
+</tr>
+<tr>
+<td><code>do_phan_giai</code></td>
+<td><code>varchar(20)</code></td>
+<td>Không</td>
+<td></td>
+<td>HD / Full HD / 4K / 8K</td>
+</tr>
+<tr>
+<td><code>gia</code></td>
+<td><code>bigint unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Giá niêm yết, đơn vị <strong>đồng</strong></td>
+</tr>
+<tr>
+<td><code>giam_gia</code></td>
+<td><code>tinyint unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Phần trăm giảm, 0–100</td>
+</tr>
+<tr>
+<td><code>so_luong_ton</code></td>
+<td><code>int unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Số lượng còn trong kho</td>
+</tr>
+<tr>
+<td><code>hinh_anh</code></td>
+<td><code>varchar(255)</code></td>
+<td>Có</td>
+<td></td>
+<td>Tên file trong <code>assets/img/</code></td>
+</tr>
+<tr>
+<td><code>mo_ta</code></td>
+<td><code>text</code></td>
+<td>Có</td>
+<td></td>
+<td>Mô tả chi tiết</td>
+</tr>
+<tr>
+<td><code>trang_thai</code></td>
+<td><code>tinyint</code></td>
+<td>Không</td>
+<td>INDEX</td>
+<td>1 = đang bán, 0 = đã ẩn</td>
+</tr>
+<tr>
+<td><code>ngay_tao</code></td>
+<td><code>datetime</code></td>
+<td>Không</td>
+<td></td>
+<td>Mặc định thời điểm thêm</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-bang-hoa_don">3.3. Bảng <code>hoa_don</code></h3>
+<p>Mỗi lần khách bấm "Đặt hàng" sinh đúng một dòng.</p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Kiểu</th>
+<th>Null</th>
+<th>Khóa</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>int</code></td>
+<td>Không</td>
+<td>PK, tự tăng</td>
+<td>Khóa chính</td>
+</tr>
+<tr>
+<td><code>ma_hd</code></td>
+<td><code>varchar(20)</code></td>
+<td>Không</td>
+<td>UNIQUE</td>
+<td>Mã đơn tra cứu, vd <code>HD20260827001</code></td>
+</tr>
+<tr>
+<td><code>ho_ten</code></td>
+<td><code>varchar(100)</code></td>
+<td>Không</td>
+<td></td>
+<td>Tên người nhận</td>
+</tr>
+<tr>
+<td><code>dien_thoai</code></td>
+<td><code>varchar(20)</code></td>
+<td>Không</td>
+<td></td>
+<td>10 số, bắt đầu bằng 0</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>varchar(100)</code></td>
+<td>Có</td>
+<td></td>
+<td>Không bắt buộc</td>
+</tr>
+<tr>
+<td><code>dia_chi</code></td>
+<td><code>varchar(255)</code></td>
+<td>Không</td>
+<td></td>
+<td>Địa chỉ nhận hàng</td>
+</tr>
+<tr>
+<td><code>ghi_chu</code></td>
+<td><code>text</code></td>
+<td>Có</td>
+<td></td>
+<td>Thời gian giao, hướng dẫn tìm địa chỉ…</td>
+</tr>
+<tr>
+<td><code>tong_tien</code></td>
+<td><code>bigint unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Tổng đã chốt tại thời điểm đặt</td>
+</tr>
+<tr>
+<td><code>trang_thai</code></td>
+<td><code>enum</code></td>
+<td>Không</td>
+<td></td>
+<td><code>CHO_XU_LY</code> / <code>DA_XAC_NHAN</code> / <code>DA_GIAO</code> / <code>DA_HUY</code></td>
+</tr>
+<tr>
+<td><code>ngay_dat</code></td>
+<td><code>datetime</code></td>
+<td>Không</td>
+<td>INDEX</td>
+<td>Mặc định thời điểm đặt</td>
+</tr>
+</tbody>
+</table>
+<p>Dùng <code>ENUM</code> cho <code>trang_thai</code> thay vì <code>varchar</code> để CSDL tự chặn giá trị sai chính tả, và thay vì <code>tinyint</code> để đọc dữ liệu thô vẫn hiểu được nghĩa.</p>
+<h3 id="34-bang-chi_tiet_don_hang">3.4. Bảng <code>chi_tiet_don_hang</code></h3>
+<p>Các dòng sản phẩm thuộc một hóa đơn.</p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Kiểu</th>
+<th>Null</th>
+<th>Khóa</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>int</code></td>
+<td>Không</td>
+<td>PK, tự tăng</td>
+<td>Khóa chính</td>
+</tr>
+<tr>
+<td><code>hoa_don_id</code></td>
+<td><code>int</code></td>
+<td>Không</td>
+<td>FK → <code>hoa_don.id</code></td>
+<td>Thuộc hóa đơn nào</td>
+</tr>
+<tr>
+<td><code>san_pham_id</code></td>
+<td><code>int</code></td>
+<td>Không</td>
+<td>FK → <code>san_pham.id</code></td>
+<td>Sản phẩm nào</td>
+</tr>
+<tr>
+<td><code>so_luong</code></td>
+<td><code>int unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Số lượng đặt</td>
+</tr>
+<tr>
+<td><code>don_gia</code></td>
+<td><code>bigint unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td>Giá một cái <strong>tại thời điểm đặt</strong></td>
+</tr>
+<tr>
+<td><code>thanh_tien</code></td>
+<td><code>bigint unsigned</code></td>
+<td>Không</td>
+<td></td>
+<td><code>so_luong × don_gia</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-ba-quyet-inh-thiet-ke-can-giai-thich">3.5. Ba quyết định thiết kế cần giải thích</h3>
+<h4 id="a-tien-luu-bang-bigint-khong-dung-float-hay-decimal">a) Tiền lưu bằng <code>BIGINT</code>, không dùng <code>FLOAT</code> hay <code>DECIMAL</code></h4>
+<p>Tiền Việt Nam không có phần lẻ, nên đơn vị nhỏ nhất là <strong>đồng</strong> và luôn biểu diễn được bằng số nguyên. Nếu dùng <code>FLOAT</code>, phép cộng dồn nhiều dòng giỏ hàng sẽ sai số — hiện tượng kinh điển <code>0.1 + 0.2 ≠ 0.3</code> trong số thực dấu phẩy động — dẫn tới tổng hiển thị trên trang lệch vài đồng so với tổng ghi trong hóa đơn.</p>
+<p><code>DECIMAL</code> thì đúng về toán học nhưng không cần thiết: nó tồn tại để lưu phần thập phân, mà VND không có. <code>BIGINT</code> đủ chứa tới hơn 9 tỷ tỷ đồng, thừa sức cho mọi giá tivi.</p>
+<p>Hệ quả trong code: hàm tính giảm giá dùng <code>intdiv()</code> chứ không dùng phép chia thường, để kết quả luôn là số nguyên đồng.</p>
+<h4 id="b-don_gia-la-anh-chup-gia-luc-mua">b) <code>don_gia</code> là ảnh chụp giá lúc mua</h4>
+<p>Trường <code>don_gia</code> trong <code>chi_tiet_don_hang</code> <strong>không</strong> tham chiếu tới <code>san_pham.gia</code>. Khi in lại một hóa đơn cũ, hệ thống đọc <code>don_gia</code> đã lưu chứ không JOIN sang bảng sản phẩm.</p>
+<p>Lý do: cửa hàng đổi giá hoặc chạy khuyến mại là việc thường xuyên. Nếu hóa đơn tham chiếu giá hiện tại, một đơn đã thanh toán tháng trước sẽ tự đổi số tiền khi giá thay đổi — sai về kế toán và không giải thích được với khách.</p>
+<p>Trường <code>thanh_tien</code> cũng lưu sẵn thay vì nhân lại mỗi lần đọc, để báo cáo doanh thu chỉ cần <code>SUM(thanh_tien)</code>.</p>
+<h4 id="c-xoa-san-pham-a-ban-thi-an-khong-xoa-cung">c) Xóa sản phẩm đã bán thì ẩn, không xóa cứng</h4>
+<p>Khóa ngoại <code>chi_tiet_don_hang.san_pham_id</code> mặc định là <code>RESTRICT</code>, nên MySQL sẽ chặn việc xóa sản phẩm đang được tham chiếu. Nhưng kể cả bỏ khóa ngoại đi thì cũng không nên xóa: hóa đơn cũ sẽ mất tên sản phẩm, không còn tra cứu được khách đã mua gì.</p>
+<p>Vì vậy chức năng xóa kiểm tra trước: sản phẩm chưa có trong đơn nào thì <code>DELETE</code> thật; đã có trong đơn thì chuyển <code>trang_thai = 0</code> để ẩn khỏi trang bán, giữ nguyên lịch sử.</p>
+<h3 id="36-du-lieu-mau">3.6. Dữ liệu mẫu</h3>
+<p>File <code>database/tivi_db.sql</code> tạo sẵn:</p>
+<ul>
+<li><strong>8 sản phẩm</strong> thuộc 5 thương hiệu (Samsung, LG, Sony, TCL, Casper), kích thước từ 32" đến 75", độ phân giải HD đến 8K, giá từ 3.690.000 đ đến 89.900.000 đ, trong đó 6 sản phẩm có giảm giá và 2 sản phẩm không giảm.</li>
+<li><strong>1 hóa đơn mẫu</strong> gồm 3 dòng chi tiết, để trang quản lý có dữ liệu xem ngay sau khi import.</li>
+</ul>
+<p>Script bắt đầu bằng <code>DROP DATABASE IF EXISTS</code> nên chạy lại nhiều lần được, phù hợp khi cần dựng lại môi trường sạch.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="4-thiet-ke-kien-truc-va-cau-truc-thu-muc">4. THIẾT KẾ KIẾN TRÚC VÀ CẤU TRÚC THƯ MỤC</h2>
+<h3 id="41-kien-truc-tong-the">4.1. Kiến trúc tổng thể</h3>
+<p>Website theo mô hình <strong>request–response</strong> truyền thống của PHP: mỗi lần người dùng bấm, trình duyệt gửi một request, PHP xử lý và trả về HTML hoàn chỉnh. Không dùng AJAX, không có API riêng.</p>
+<pre><code>┌────────────┐   HTTP request    ┌──────────────────────┐   SQL (PDO)   ┌──────────┐
+│ Trình duyệt│ ────────────────▶ │  PHP: .php + include │ ────────────▶ │  MySQL   │
+│            │ ◀──────────────── │  (xử lý + render)    │ ◀──────────── │ tivi_db  │
+└────────────┘   HTML trả về     └──────────────────────┘   kết quả     └──────────┘
+       │                                    │
+       │  giỏ hàng lưu ở                    │ đọc/ghi
+       └────────────────────────────────────┘
+                    $_SESSION (file trên đĩa)
+</code></pre>
+<p>Điểm đáng nói về kiến trúc: <strong>giỏ hàng không có bảng trong cơ sở dữ liệu</strong>. Nó nằm trong <code>$_SESSION</code> cho tới khi khách bấm "Đặt hàng"; lúc đó mới ghi thành <code>hoa_don</code> và <code>chi_tiet_don_hang</code>. Lựa chọn này phù hợp với website không yêu cầu đăng nhập: khách chưa có danh tính nên không có gì để gắn giỏ hàng vào trong CSDL.</p>
+<h3 id="42-cau-truc-thu-muc">4.2. Cấu trúc thư mục</h3>
+<pre><code>web-ban-tivi/
+├── config/
+│   └── db.php                     82 dòng   Kết nối PDO, cấu hình host/user/pass
+├── includes/
+│   ├── functions.php             242 dòng   Hàm dùng chung: session, giỏ hàng, tiền, chống XSS
+│   ├── header.php                 45 dòng   Đầu trang: logo, menu, icon giỏ hàng
+│   └── footer.php                 11 dòng   Chân trang
+├── index.php                     141 dòng   TRANG CHỦ
+├── cart.php                      287 dòng   GIỎ HÀNG + đặt hàng
+├── admin/
+│   ├── san-pham.php              135 dòng   Danh sách + xóa
+│   └── san-pham-form.php         234 dòng   Thêm / sửa (dùng chung một file)
+├── assets/
+│   ├── css/style.css             258 dòng   Toàn bộ CSS, không framework
+│   └── img/                                 8 ảnh sản phẩm + no-image.svg
+├── database/
+│   └── tivi_db.sql               118 dòng   Script tạo CSDL + dữ liệu mẫu
+├── kiem-tra.php                  172 dòng   Trang chẩn đoán môi trường
+├── chay.sh                       107 dòng   Script khởi động (xem mục 6)
+└── README.md                                Hướng dẫn triển khai
+
+Tổng: khoảng 1.832 dòng, trong đó 1.349 dòng PHP.
+</code></pre>
+<h3 id="43-nguyen-tac-to-chuc-code">4.3. Nguyên tắc tổ chức code</h3>
+<p><strong>Tách phần dùng chung ra <code>includes/</code>.</strong> Đầu trang và chân trang giống nhau ở mọi trang nên đặt riêng; sửa menu một lần là mọi trang đổi theo. Các hàm tiện ích tập trung ở <code>functions.php</code> để không lặp lại logic tính tiền hay xử lý giỏ hàng.</p>
+<p><strong>Tách cấu hình ra <code>config/db.php</code>.</strong> Thông tin kết nối CSDL nằm một chỗ, đổi máy chỉ sửa một file.</p>
+<p><strong>Một file xử lý cả GET và POST.</strong> Ví dụ <code>cart.php</code> nhận bốn hành động POST (<code>them</code>, <code>cap_nhat</code>, <code>xoa</code>, <code>dat_hang</code>) rồi luôn chuyển trang, sau đó phần dưới file mới render HTML. Cách này giữ logic của một chức năng ở cùng một chỗ, dễ đọc hơn là tách thành nhiều file xử lý nhỏ.</p>
+<p><strong>Gộp thêm và sửa vào một file.</strong> <code>admin/san-pham-form.php</code> phân biệt bằng việc URL có tham số <code>id</code> hay không: không có là thêm, có là sửa. Hai việc này dùng chung toàn bộ phần kiểm tra dữ liệu và toàn bộ layout form; tách hai file sẽ phải sửa hai chỗ mỗi lần thêm một trường.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="5-luong-hoat-ong-cua-website">5. LUỒNG HOẠT ĐỘNG CỦA WEBSITE</h2>
+<h3 id="51-luong-mua-hang">5.1. Luồng mua hàng</h3>
+<pre><code>Trang chủ (index.php)
+    │
+    │ bấm &quot;Thêm vào giỏ&quot; → POST cart.php (hanh_dong=them)
+    │     ├─ kiểm tra sản phẩm tồn tại và đang bán
+    │     ├─ kiểm tra còn hàng
+    │     └─ ghi $_SESSION['gio_hang'][id] += 1
+    │
+    │ ← quay lại trang chủ, badge giỏ tăng, hiện thông báo
+    │   (ở lại trang chủ để khách chọn tiếp, không nhảy sang giỏ)
+    ↓
+Khách bấm &quot;Giỏ hàng&quot; khi muốn thanh toán
+    ↓
+Giỏ hàng (cart.php)
+    │
+    │ sửa số lượng → POST (hanh_dong=cap_nhat); số lượng 0 tự xóa dòng
+    │ xóa một dòng → POST (hanh_dong=xoa)
+    ↓
+Điền thông tin nhận hàng → POST (hanh_dong=dat_hang)
+    │
+    ├─ kiểm tra phía server: họ tên, SĐT 10 số bắt đầu bằng 0, địa chỉ, email
+    ├─ chốt lại tồn kho (hàng có thể đã bán hết trong lúc khách điền form)
+    │
+    └─ TRANSACTION
+         1. INSERT hoa_don            — sinh mã HD + ngày + số thứ tự trong ngày
+         2. INSERT chi_tiet_don_hang  — mỗi sản phẩm một dòng, lưu đơn giá lúc mua
+         3. UPDATE san_pham           — trừ tồn kho, kèm điều kiện so_luong_ton &gt;= số đặt
+         │
+         ├─ COMMIT  → xóa sạch giỏ, hiện khung &quot;Cảm ơn bạn đã đặt hàng&quot; kèm mã đơn
+         └─ Lỗi bất kỳ bước nào → ROLLBACK, không để lại hóa đơn rỗng
+</code></pre>
+<h3 id="52-luong-quan-ly-san-pham">5.2. Luồng quản lý sản phẩm</h3>
+<pre><code>admin/san-pham.php  ──&quot;+ Thêm sản phẩm&quot;──▶ san-pham-form.php            (INSERT)
+        │
+        │           ──&quot;Sửa&quot;──────────────▶ san-pham-form.php?id=N       (UPDATE)
+        │
+        └───────────  &quot;Xóa&quot;  ─── POST ───▶ đếm số dòng trong chi_tiet_don_hang
+                                             ├─ = 0  → DELETE (xóa cứng)
+                                             └─ &gt; 0  → UPDATE trang_thai = 0 (ẩn)
+</code></pre>
+<h3 id="53-co-che-gio-hang-bang-session">5.3. Cơ chế giỏ hàng bằng session</h3>
+<p>Giỏ hàng lưu trong <code>$_SESSION['gio_hang']</code> dưới dạng mảng đơn giản:</p>
+<pre><code class="language-php">$_SESSION['gio_hang'] = [
+    1 =&gt; 2,   // sản phẩm id 1, số lượng 2
+    5 =&gt; 1,   // sản phẩm id 5, số lượng 1
+];
+</code></pre>
+<p><strong>Chỉ lưu id và số lượng, không lưu giá.</strong> Giá luôn đọc lại từ cơ sở dữ liệu mỗi lần hiển thị và mỗi lần đặt hàng. Nếu lưu giá vào session, người dùng có thể can thiệp cookie hoặc dữ liệu session để tự đặt giá — một lỗ hổng nghiêm trọng trong website bán hàng.</p>
+<p>Đổi lại, mỗi lần hiển thị giỏ phải truy vấn CSDL. Hàm <code>chi_tiet_gio_hang()</code> dùng <strong>một</strong> câu <code>IN (...)</code> cho cả giỏ thay vì truy vấn từng sản phẩm trong vòng lặp, nên số truy vấn không tăng theo số dòng giỏ hàng.</p>
+<h3 id="54-mau-post-redirect-get">5.4. Mẫu POST-Redirect-GET</h3>
+<p>Sau mỗi hành động POST, code luôn gọi <code>chuyen_trang()</code> — hàm này gửi <code>header('Location: …')</code> rồi <code>exit</code>. Nhờ đó trình duyệt chuyển sang một request GET mới.</p>
+<p>Không có bước này, khách bấm F5 sau khi đặt hàng sẽ gửi lại form POST và tạo thêm một hóa đơn trùng. Đây là lỗi rất phổ biến ở các website bán hàng làm bằng PHP thuần.</p>
+<p>Thông báo cho người dùng được truyền qua session (mẫu <strong>flash message</strong>): ghi vào <code>$_SESSION['flash']</code> trước khi chuyển trang, trang kế tiếp đọc ra rồi xóa ngay để nó chỉ hiện đúng một lần.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="6-cach-trien-khai-project">6. CÁCH TRIỂN KHAI PROJECT</h2>
+<h3 id="61-yeu-cau-moi-truong">6.1. Yêu cầu môi trường</h3>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Phiên bản dùng thực tế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hệ điều hành</td>
+<td>macOS 26 (Apple Silicon, arm64)</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>8.3.30 (CLI)</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>8.0.44</td>
+</tr>
+<tr>
+<td>Bộ cài</td>
+<td>MAMP (bản miễn phí)</td>
+</tr>
+<tr>
+<td>Trình soạn thảo</td>
+<td>Visual Studio Code</td>
+</tr>
+</tbody>
+</table>
+<p>Yêu cầu tối thiểu: <strong>PHP 8.0 trở lên</strong> (code dùng <code>match</code> và <code>?:</code> của PHP 8) và <strong>MySQL 5.7 trở lên</strong> (cần InnoDB để có transaction).</p>
+<h3 id="62-cac-buoc-trien-khai">6.2. Các bước triển khai</h3>
+<p><strong>Bước 1 — Cài MAMP</strong></p>
+<p>Tải tại <a href="https://www.mamp.info">https://www.mamp.info</a>, bản miễn phí. Cài xong, MAMP nằm ở <code>/Applications/MAMP/</code>.</p>
+<p><strong>Bước 2 — Đặt code vào thư mục web</strong></p>
+<p>Copy thư mục <code>web-ban-tivi</code> vào <code>htdocs</code>:</p>
+<pre><code class="language-bash">cp -R web-ban-tivi /Applications/MAMP/htdocs/
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Hệ điều hành</th>
+<th>Đường dẫn <code>htdocs</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS (MAMP)</td>
+<td><code>/Applications/MAMP/htdocs/</code></td>
+</tr>
+<tr>
+<td>Windows (XAMPP)</td>
+<td><code>C:\xampp\htdocs\</code></td>
+</tr>
+<tr>
+<td>Linux (LAMPP)</td>
+<td><code>/opt/lampp/htdocs/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bước 3 — Chạy script khởi động</strong></p>
+<pre><code class="language-bash">bash /Applications/MAMP/htdocs/web-ban-tivi/chay.sh
+</code></pre>
+<p>Script <code>chay.sh</code> tự động: kiểm tra PHP, khởi động MySQL nếu chưa chạy, cảnh báo nếu chưa có cơ sở dữ liệu, bật phpMyAdmin, rồi chạy web server. Bấm <code>Ctrl+C</code> để dừng.</p>
+<p><strong>Bước 4 — Import cơ sở dữ liệu</strong></p>
+<p>Mở phpMyAdmin ở <a href="http://localhost:8001">http://localhost:8001</a>, đăng nhập <code>root</code> / <code>root</code>, vào tab <strong>Import</strong>, chọn file <code>database/tivi_db.sql</code>, bấm <strong>Import</strong>.</p>
+<p>Hoặc bằng dòng lệnh:</p>
+<pre><code class="language-bash">/Applications/MAMP/Library/bin/mysql80/bin/mysql -u root -proot \
+    --socket=/Applications/MAMP/tmp/mysql/mysql.sock \
+    &lt; database/tivi_db.sql
+</code></pre>
+<p><strong>Bước 5 — Kiểm tra môi trường</strong></p>
+<p>Mở <a href="http://localhost:8000/web-ban-tivi/kiem-tra.php">http://localhost:8000/web-ban-tivi/kiem-tra.php</a>. Trang này kiểm 5 mục theo đúng thứ tự phụ thuộc và in cách sửa cho mục nào chưa đạt:</p>
+<ol>
+<li>Phiên bản PHP</li>
+<li>Driver <code>pdo_mysql</code> đã bật</li>
+<li>Kết nối MySQL</li>
+<li>Database <code>tivi_db</code> tồn tại</li>
+<li>Ba bảng và số dòng</li>
+</ol>
+<p><strong>Bước 6 — Truy cập website</strong></p>
+<table>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Địa chỉ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trang chủ</td>
+<td><a href="http://localhost:8000/web-ban-tivi/">http://localhost:8000/web-ban-tivi/</a></td>
+</tr>
+<tr>
+<td>Giỏ hàng</td>
+<td><a href="http://localhost:8000/web-ban-tivi/cart.php">http://localhost:8000/web-ban-tivi/cart.php</a></td>
+</tr>
+<tr>
+<td>Quản lý sản phẩm</td>
+<td><a href="http://localhost:8000/web-ban-tivi/admin/san-pham.php">http://localhost:8000/web-ban-tivi/admin/san-pham.php</a></td>
+</tr>
+<tr>
+<td>phpMyAdmin</td>
+<td><a href="http://localhost:8001">http://localhost:8001</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-cau-hinh-ket-noi-co-so-du-lieu">6.3. Cấu hình kết nối cơ sở dữ liệu</h3>
+<p>File <code>config/db.php</code>:</p>
+<pre><code class="language-php">const DB_HOST = 'localhost';
+const DB_NAME = 'tivi_db';
+const DB_USER = 'root';
+const DB_PASS = 'root';   // MAMP: 'root'  |  XAMPP: ''
+</code></pre>
+<p>Đây là điểm khác nhau hay gây lỗi khi chuyển máy: <strong>MAMP dùng mật khẩu <code>root</code>, XAMPP để rỗng</strong>. Nếu báo "Connection refused", đổi <code>DB_HOST</code> thành <code>'localhost:8889'</code> (8889 là port MySQL mặc định của MAMP).</p>
+<h3 id="64-ghi-chu-ve-viec-khong-dung-apache-cua-mamp">6.4. Ghi chú về việc không dùng Apache của MAMP</h3>
+<p>Trên máy phát triển, MAMP báo lỗi <strong>"PHP versions failed to initialize"</strong> và không khởi động được Apache, kể cả sau khi cài lại. Đã kiểm tra và loại trừ: các binary PHP đều chạy được (5 phiên bản từ 7.3 đến 8.5), <code>php.ini</code> đầy đủ, 117 module Apache có mặt, <code>php-cgi</code> và các wrapper FastCGI đầy đủ, kiến trúc arm64 khớp máy, chữ ký hợp lệ. Nguyên nhân nằm trong phần khởi tạo của chính ứng dụng MAMP.</p>
+<p>Giải pháp: dùng <strong>web server tích hợp của PHP</strong> (<code>php -S</code>) thay cho Apache. Đây là tính năng chính thức có từ PHP 5.4, chạy được toàn bộ mã PHP của đề tài. phpMyAdmin cũng chạy qua server này trên cổng 8001 nên không mất công cụ quản trị CSDL.</p>
+<p>Điểm hạn chế cần biết: server tích hợp của PHP xử lý <strong>một request tại một thời điểm</strong> và không có cấu hình bảo mật như Apache, nên chỉ dùng cho môi trường phát triển. Khi triển khai thật vẫn cần Apache hoặc Nginx.</p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="7-ket-qua-chay-chuong-trinh">7. KẾT QUẢ CHẠY CHƯƠNG TRÌNH</h2>
+<blockquote>
+<p><strong>Hướng dẫn chèn ảnh:</strong> với mỗi mục dưới đây, chụp màn hình theo mô tả rồi chèn vào chỗ <code>[CHÈN ẢNH]</code>. Giữ nguyên phần chú thích để người đọc biết ảnh thể hiện điều gì.</p>
+</blockquote>
+<h3 id="71-trang-kiem-tra-moi-truong">7.1. Trang kiểm tra môi trường</h3>
+<p>[CHÈN ẢNH 7.1 — mở <code>kiem-tra.php</code>, chụp khi cả 5 mục đều hiện dấu ✓ ĐẠT]</p>
+<p><em>Hình 7.1: Trang chẩn đoán môi trường. Cả 5 mục đạt: PHP 8.3.30, driver <code>pdo_mysql</code> đã bật, kết nối MySQL thành công, database <code>tivi_db</code> tồn tại, ba bảng có dữ liệu.</em></p>
+<h3 id="72-trang-chu">7.2. Trang chủ</h3>
+<p>[CHÈN ẢNH 7.2 — chụp toàn trang chủ, thấy đủ lưới 8 sản phẩm]</p>
+<p><em>Hình 7.2: Trang chủ hiển thị 8 tivi dạng lưới. Mỗi thẻ có ảnh, thương hiệu, kích thước, độ phân giải, giá sau giảm (màu đỏ), giá gốc gạch ngang, nhãn phần trăm giảm ở góc, tồn kho và nút "Thêm vào giỏ".</em></p>
+<h3 id="73-tim-kiem-va-loc">7.3. Tìm kiếm và lọc</h3>
+<p>[CHÈN ẢNH 7.3 — nhập từ khóa vào ô tìm kiếm hoặc chọn một thương hiệu, chụp kết quả]</p>
+<p><em>Hình 7.3: Kết quả lọc theo thương hiệu. Dòng "Tìm thấy N sản phẩm" cập nhật theo điều kiện, và có nút "Xóa lọc" để trở về danh sách đầy đủ.</em></p>
+<h3 id="74-them-vao-gio-hang">7.4. Thêm vào giỏ hàng</h3>
+<p>[CHÈN ẢNH 7.4 — bấm "Thêm vào giỏ" ở trang chủ, chụp ngay sau đó]</p>
+<p><em>Hình 7.4: Sau khi thêm, website giữ khách ở trang chủ để chọn tiếp. Số trên icon giỏ hàng tăng lên và hiện thông báo xanh "Đã thêm … vào giỏ hàng".</em></p>
+<h3 id="75-trang-gio-hang">7.5. Trang giỏ hàng</h3>
+<p>[CHÈN ẢNH 7.5 — bấm "Giỏ hàng", chụp trang có từ 2 sản phẩm trở lên]</p>
+<p><em>Hình 7.5: Bảng giỏ hàng gồm ảnh, tên, mã, đơn giá (kèm giá gốc gạch ngang nếu có giảm), ô sửa số lượng, thành tiền từng dòng và tổng cộng. Nút × để xóa dòng, nút "Cập nhật giỏ hàng" để lưu số lượng mới.</em></p>
+<h3 id="76-form-thong-tin-nhan-hang">7.6. Form thông tin nhận hàng</h3>
+<p>[CHÈN ẢNH 7.6 — cuộn xuống phần dưới trang giỏ hàng]</p>
+<p><em>Hình 7.6: Form nhận hàng với các trường bắt buộc được đánh dấu dấu sao đỏ. Ô "Tổng thanh toán" hiển thị lại số tiền trước khi khách bấm "Đặt hàng".</em></p>
+<h3 id="77-kiem-tra-du-lieu-nhap-sai">7.7. Kiểm tra dữ liệu nhập sai</h3>
+<p>[CHÈN ẢNH 7.7 — nhập số điện thoại sai định dạng, ví dụ <code>123</code>, rồi bấm Đặt hàng]</p>
+<p><em>Hình 7.7: Thông báo lỗi đỏ "Số điện thoại phải gồm 10 số và bắt đầu bằng 0." Đơn hàng không được tạo. Việc kiểm tra thực hiện ở phía server nên người dùng không thể bỏ qua bằng cách sửa HTML.</em></p>
+<h3 id="78-at-hang-thanh-cong">7.8. Đặt hàng thành công</h3>
+<p>[CHÈN ẢNH 7.8 — điền đúng thông tin rồi bấm "Đặt hàng"]</p>
+<p><em>Hình 7.8: Khung xanh "Cảm ơn bạn đã đặt hàng" kèm mã đơn dạng <code>HD20260827001</code>. Giỏ hàng đã được xóa sạch.</em></p>
+<h3 id="79-du-lieu-on-hang-trong-co-so-du-lieu">7.9. Dữ liệu đơn hàng trong cơ sở dữ liệu</h3>
+<p>[CHÈN ẢNH 7.9 — mở phpMyAdmin, xem bảng <code>hoa_don</code> và <code>chi_tiet_don_hang</code>]</p>
+<p><em>Hình 7.9: Đơn hàng vừa đặt đã được ghi vào bảng <code>hoa_don</code>, và các dòng sản phẩm tương ứng trong <code>chi_tiet_don_hang</code> với <code>don_gia</code> là giá tại thời điểm đặt.</em></p>
+<h3 id="710-ton-kho-a-bi-tru">7.10. Tồn kho đã bị trừ</h3>
+<p>[CHÈN ẢNH 7.10 — xem cột <code>so_luong_ton</code> của sản phẩm vừa mua, so với trước khi đặt]</p>
+<p><em>Hình 7.10: Tồn kho giảm đúng số lượng đã đặt, thực hiện trong cùng transaction với việc ghi hóa đơn.</em></p>
+<h3 id="711-trang-quan-ly-san-pham">7.11. Trang quản lý sản phẩm</h3>
+<p>[CHÈN ẢNH 7.11 — mở <code>admin/san-pham.php</code>]</p>
+<p><em>Hình 7.11: Danh sách sản phẩm phía quản trị, gồm cả sản phẩm đã ẩn. Mỗi dòng có nhãn trạng thái "Đang bán" hoặc "Đã ẩn" và hai nút Sửa, Xóa.</em></p>
+<h3 id="712-form-them-san-pham">7.12. Form thêm sản phẩm</h3>
+<p>[CHÈN ẢNH 7.12 — bấm "+ Thêm sản phẩm"]</p>
+<p><em>Hình 7.12: Form thêm sản phẩm với 10 trường. Trường "Giá niêm yết" cho phép gõ dấu chấm phân cách nghìn, hệ thống tự bỏ dấu chấm khi lưu.</em></p>
+<h3 id="713-chan-trung-ma-san-pham">7.13. Chặn trùng mã sản phẩm</h3>
+<p>[CHÈN ẢNH 7.13 — nhập mã đã tồn tại, ví dụ <code>TV001</code>, rồi bấm Thêm]</p>
+<p><em>Hình 7.13: Thông báo lỗi ngay dưới ô mã: <code>Mã "TV001" đã được dùng cho sản phẩm khác.</code> Dữ liệu người dùng vừa nhập được giữ lại để không phải điền lại từ đầu.</em></p>
+<h3 id="714-sua-san-pham">7.14. Sửa sản phẩm</h3>
+<p>[CHÈN ẢNH 7.14 — bấm "Sửa" ở một sản phẩm, chụp form đã điền sẵn dữ liệu cũ]</p>
+<p><em>Hình 7.14: Form sửa dùng chung với form thêm, phân biệt bằng tham số <code>id</code> trên URL. Các trường được điền sẵn giá trị hiện tại.</em></p>
+<h3 id="715-xoa-san-pham-a-co-trong-on-hang">7.15. Xóa sản phẩm đã có trong đơn hàng</h3>
+<p>[CHÈN ẢNH 7.15 — bấm "Xóa" ở sản phẩm đã từng được đặt]</p>
+<p><em>Hình 7.15: Hệ thống không xóa cứng mà chuyển sang ẩn, kèm thông báo giải thích: sản phẩm đã có trong N đơn hàng nên được ẩn khỏi trang bán để giữ nguyên lịch sử đơn hàng.</em></p>
+<h3 id="716-giao-dien-tren-ien-thoai">7.16. Giao diện trên điện thoại</h3>
+<p>[CHÈN ẢNH 7.16 — thu nhỏ cửa sổ trình duyệt dưới 720px, hoặc dùng chế độ Responsive của DevTools]</p>
+<p><em>Hình 7.16: Giao diện tự điều chỉnh trên màn hình nhỏ: menu xuống dòng riêng, lưới sản phẩm giảm số cột, bảng giỏ hàng cho phép cuộn ngang.</em></p>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="8-phan-tich-cac-oan-code-chinh">8. PHÂN TÍCH CÁC ĐOẠN CODE CHÍNH</h2>
+<p>Phần này trình bày ba đoạn code trọng tâm của đề tài, kèm giải thích lý do viết như vậy.</p>
+<h3 id="81-oan-1-ghi-on-hang-trong-transaction">8.1. Đoạn 1 — Ghi đơn hàng trong transaction</h3>
+<p><strong>Vị trí:</strong> <code>cart.php</code>, nhánh xử lý <code>hanh_dong === 'dat_hang'</code>.</p>
+<pre><code class="language-php">$pdo = db();
+try {
+    // Transaction: hóa đơn, các dòng chi tiết và việc trừ kho phải cùng
+    // thành công hoặc cùng không có gì.
+    $pdo-&gt;beginTransaction();
+
+    $ma_hd = sinh_ma_hoa_don();
+
+    $stmt = $pdo-&gt;prepare(
+        'INSERT INTO hoa_don (ma_hd, ho_ten, dien_thoai, email, dia_chi, ghi_chu, tong_tien)
+         VALUES (?, ?, ?, ?, ?, ?, ?)'
+    );
+    $stmt-&gt;execute([$ma_hd, $ho_ten, $dien_thoai, $email ?: null,
+                    $dia_chi, $ghi_chu ?: null, $gio['tong_tien']]);
+    $hoa_don_id = (int) $pdo-&gt;lastInsertId();
+
+    $stmt_ct = $pdo-&gt;prepare(
+        'INSERT INTO chi_tiet_don_hang (hoa_don_id, san_pham_id, so_luong, don_gia, thanh_tien)
+         VALUES (?, ?, ?, ?, ?)'
+    );
+    $stmt_kho = $pdo-&gt;prepare(
+        'UPDATE san_pham SET so_luong_ton = so_luong_ton - ? WHERE id = ? AND so_luong_ton &gt;= ?'
+    );
+
+    foreach ($gio['dong'] as $dong) {
+        // don_gia lưu giá TẠI THỜI ĐIỂM ĐẶT, không phải tham chiếu tới san_pham.gia
+        $stmt_ct-&gt;execute([
+            $hoa_don_id, (int) $dong['id'], $dong['so_luong'],
+            $dong['don_gia'], $dong['thanh_tien'],
+        ]);
+
+        // Điều kiện `so_luong_ton &gt;= ?` ngay trong UPDATE khiến tồn kho
+        // không bao giờ âm, kể cả khi hai người đặt cùng lúc.
+        $stmt_kho-&gt;execute([$dong['so_luong'], (int) $dong['id'], $dong['so_luong']]);
+        if ($stmt_kho-&gt;rowCount() === 0) {
+            throw new RuntimeException('Sản phẩm &quot;' . $dong['ten_sp'] . '&quot; vừa hết hàng.');
+        }
+    }
+
+    $pdo-&gt;commit();
+    xoa_sach_gio();
+    chuyen_trang('cart.php?ma_hd=' . urlencode($ma_hd),
+        'Đặt hàng thành công! Mã đơn của bạn là ' . $ma_hd . '.');
+
+} catch (Throwable $e) {
+    $pdo-&gt;rollBack();
+    error_log('Dat hang that bai: ' . $e-&gt;getMessage());
+    chuyen_trang('cart.php', 'Đặt hàng không thành công: ' . $e-&gt;getMessage(), 'error');
+}
+</code></pre>
+<p><strong>Giải thích</strong></p>
+<p>Đoạn này là phần quan trọng nhất của toàn bộ đề tài vì nó ghi dữ liệu vào cả ba bảng cùng lúc. Bốn điểm thiết kế:</p>
+<p><strong>Thứ nhất, bọc trong transaction.</strong> Việc đặt hàng gồm ba thao tác ghi: thêm hóa đơn, thêm các dòng chi tiết, trừ tồn kho. Nếu không có transaction và lỗi xảy ra ở thao tác thứ hai, cơ sở dữ liệu sẽ còn lại một hóa đơn không có dòng sản phẩm nào — một đơn hàng rỗng mà không ai xử lý được, và tổng tiền không khớp chi tiết. <code>beginTransaction()</code> cùng <code>commit()</code>/<code>rollBack()</code> bảo đảm cả ba thao tác <strong>cùng thành công hoặc cùng không xảy ra</strong>.</p>
+<p><strong>Thứ hai, <code>prepare()</code> ngoài vòng lặp, <code>execute()</code> trong vòlặp.</strong> Câu lệnh SQL chỉ được biên dịch một lần ở phía MySQL, sau đó mỗi dòng giỏ hàng chỉ truyền tham số. Nếu gọi <code>prepare()</code> trong vòng lặp, giỏ có 5 sản phẩm sẽ biên dịch 5 lần cùng một câu lệnh.</p>
+<p><strong>Thứ ba, trừ tồn kho bằng điều kiện trong chính câu <code>UPDATE</code>.</strong> Cách viết thông thường là đọc tồn kho, so sánh trong PHP, rồi ghi lại — nhưng giữa lúc đọc và lúc ghi, một khách khác có thể đã mua hết hàng. Đặt <code>WHERE … AND so_luong_ton &gt;= ?</code> khiến MySQL tự kiểm tra ngay tại thời điểm ghi. Nếu không đủ hàng, câu lệnh không cập nhật dòng nào, <code>rowCount()</code> trả về 0, và code ném lỗi để rollback. Nhờ vậy tồn kho <strong>không bao giờ âm</strong>, kể cả khi hai người đặt cùng lúc.</p>
+<p><strong>Thứ tư, <code>don_gia</code> lưu giá lúc mua.</strong> Như đã phân tích ở mục 3.5, hóa đơn phải giữ nguyên số tiền khách đã trả dù cửa hàng đổi giá về sau.</p>
+<p>Về xử lý lỗi: <code>catch (Throwable $e)</code> bắt cả <code>Exception</code> và <code>Error</code>, đảm bảo <code>rollBack()</code> luôn chạy. Chi tiết lỗi ghi vào log server bằng <code>error_log()</code>.</p>
+<h3 id="82-oan-2-oc-chi-tiet-gio-hang-tu-session-va-co-so-du-lieu">8.2. Đoạn 2 — Đọc chi tiết giỏ hàng từ session và cơ sở dữ liệu</h3>
+<p><strong>Vị trí:</strong> <code>includes/functions.php</code>, hàm <code>chi_tiet_gio_hang()</code>.</p>
+<pre><code class="language-php">function chi_tiet_gio_hang(): array
+{
+    $gio = gio_hang();
+    if (!$gio) {
+        return ['dong' =&gt; [], 'tong_tien' =&gt; 0];
+    }
+
+    $ids = array_map('intval', array_keys($gio));
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+
+    $sql = &quot;SELECT id, ma_sp, ten_sp, thuong_hieu, kich_thuoc, gia, giam_gia, so_luong_ton, hinh_anh
+            FROM san_pham
+            WHERE id IN ($placeholders)&quot;;
+    $stmt = db()-&gt;prepare($sql);
+    $stmt-&gt;execute($ids);
+
+    $dong = [];
+    $tong_tien = 0;
+    foreach ($stmt-&gt;fetchAll() as $sp) {
+        $so_luong   = (int) $gio[$sp['id']];
+        $don_gia    = gia_sau_giam((int) $sp['gia'], (int) $sp['giam_gia']);
+        $thanh_tien = $don_gia * $so_luong;
+
+        $sp['so_luong']   = $so_luong;
+        $sp['don_gia']    = $don_gia;
+        $sp['thanh_tien'] = $thanh_tien;
+        $dong[] = $sp;
+
+        $tong_tien += $thanh_tien;
+    }
+
+    return ['dong' =&gt; $dong, 'tong_tien' =&gt; $tong_tien];
+}
+</code></pre>
+<p>Kèm hàm tính giá sau giảm:</p>
+<pre><code class="language-php">function gia_sau_giam(int $gia, int $giam_gia): int
+{
+    if ($giam_gia &lt;= 0) {
+        return $gia;
+    }
+    if ($giam_gia &gt;= 100) {
+        return 0;
+    }
+    return intdiv($gia * (100 - $giam_gia), 100);
+}
+</code></pre>
+<p><strong>Giải thích</strong></p>
+<p><strong>Session chỉ lưu id và số lượng, giá đọc lại từ CSDL.</strong> Đây là quyết định bảo mật quan trọng nhất của giỏ hàng. Nếu lưu giá trong session, người dùng có thể can thiệp để tự đặt giá — ví dụ mua tivi 90 triệu với giá 1 đồng. Bằng cách chỉ lưu <code>[id =&gt; số lượng]</code>, dữ liệu duy nhất người dùng kiểm soát được là <em>mua cái gì, mấy cái</em>, còn <em>giá bao nhiêu</em> luôn do server quyết định.</p>
+<p><strong>Một truy vấn cho cả giỏ, không truy vấn trong vòng lặp.</strong> Cách viết dễ nghĩ tới là lặp qua từng id rồi <code>SELECT</code> từng sản phẩm — giỏ 5 món thành 5 truy vấn. Ở đây tạo động chuỗi placeholder <code>?,?,?</code> theo số lượng id rồi dùng <code>IN (...)</code>, nên luôn chỉ <strong>một</strong> truy vấn. Đây chính là vấn đề "N+1 query" thường gặp.</p>
+<p><strong>Placeholder tạo động vẫn an toàn.</strong> Chuỗi <code>$placeholders</code> chỉ gồm dấu <code>?</code> và dấu phẩy — số lượng dấu <code>?</code> phụ thuộc vào <em>số phần tử</em> của giỏ, còn <em>giá trị</em> thì luôn truyền qua <code>execute($ids)</code>. Ngoài ra <code>array_map('intval', …)</code> đã ép mọi khóa thành số nguyên. Không có đường nào để dữ liệu người dùng lọt vào câu SQL.</p>
+<p><strong><code>intdiv()</code> thay vì phép chia thường.</strong> <code>$gia * (100 - $giam_gia) / 100</code> cho ra số thực; cộng dồn nhiều dòng sẽ lệch vài đồng so với tổng in trên hóa đơn. <code>intdiv()</code> trả về số nguyên, đảm bảo mọi con số trong hệ thống đều là số đồng chính xác.</p>
+<p><strong>Hai trường hợp biên được xử lý riêng:</strong> giảm giá bằng 0 thì trả nguyên giá (tránh phép tính không cần thiết), giảm từ 100% trở lên thì trả 0 (tránh giá âm nếu dữ liệu nhập sai).</p>
+<h3 id="83-oan-3-dung-cau-truy-van-ong-cho-tim-kiem-loc-va-sap-xep">8.3. Đoạn 3 — Dựng câu truy vấn động cho tìm kiếm, lọc và sắp xếp</h3>
+<p><strong>Vị trí:</strong> <code>index.php</code>, phần đầu file.</p>
+<pre><code class="language-php">$tu_khoa     = trim($_GET['q'] ?? '');
+$thuong_hieu = trim($_GET['brand'] ?? '');
+$sap_xep     = $_GET['sort'] ?? '';
+
+// --- Dựng câu WHERE động ------------------------------------------------
+$dieu_kien = ['trang_thai = 1'];
+$tham_so   = [];
+
+if ($tu_khoa !== '') {
+    $dieu_kien[] = '(ten_sp LIKE ? OR ma_sp LIKE ?)';
+    $tham_so[]   = '%' . $tu_khoa . '%';
+    $tham_so[]   = '%' . $tu_khoa . '%';
+}
+
+if ($thuong_hieu !== '') {
+    $dieu_kien[] = 'thuong_hieu = ?';
+    $tham_so[]   = $thuong_hieu;
+}
+
+// Chỉ nhận đúng 3 giá trị sắp xếp cho phép. Không bao giờ nhét $_GET['sort']
+// thẳng vào ORDER BY: ORDER BY không thể dùng placeholder, nên ghép chuỗi ở đây
+// là một lỗ SQL Injection.
+$order_by = match ($sap_xep) {
+    'gia_tang'  =&gt; 'gia ASC',
+    'gia_giam'  =&gt; 'gia DESC',
+    'ten'       =&gt; 'ten_sp ASC',
+    default     =&gt; 'id DESC',
+};
+
+$sql = 'SELECT id, ma_sp, ten_sp, thuong_hieu, kich_thuoc, do_phan_giai,
+               gia, giam_gia, so_luong_ton, hinh_anh, mo_ta
+        FROM san_pham
+        WHERE ' . implode(' AND ', $dieu_kien) . '
+        ORDER BY ' . $order_by;
+
+$stmt = db()-&gt;prepare($sql);
+$stmt-&gt;execute($tham_so);
+$danh_sach = $stmt-&gt;fetchAll();
+</code></pre>
+<p><strong>Giải thích</strong></p>
+<p><strong>Lọc bằng SQL, không lọc bằng PHP.</strong> Cách làm sai thường thấy là <code>SELECT * FROM san_pham</code> lấy hết về rồi dùng vòng lặp PHP để bỏ những dòng không khớp. Cách đó tải toàn bộ bảng vào bộ nhớ và không dùng được index; với vài nghìn sản phẩm là chậm rõ rệt. Ở đây mọi điều kiện được ghép vào <strong>một</strong> câu SQL, để MySQL dùng index <code>idx_thuong_hieu</code> và <code>idx_trang_thai</code>.</p>
+<p><strong>Điều kiện và tham số dựng song song.</strong> Mảng <code>$dieu_kien</code> chứa các mảnh SQL có placeholder, mảng <code>$tham_so</code> chứa giá trị theo đúng thứ tự. Khi ghép lại bằng <code>implode(' AND ', …)</code>, số lượng dấu <code>?</code> luôn khớp số phần tử của <code>$tham_so</code>. Cấu trúc này cho phép thêm điều kiện mới (ví dụ lọc theo khoảng giá) mà không phải viết lại câu SQL.</p>
+<p><strong><code>ORDER BY</code> phải whitelist.</strong> Đây là điểm cần nhấn mạnh: chuẩn SQL <strong>không cho</strong> dùng placeholder cho tên cột trong <code>ORDER BY</code>. Nghĩa là giá trị sắp xếp buộc phải ghép trực tiếp vào chuỗi SQL — và đó chính là lỗ SQL Injection. Nếu viết <code>'ORDER BY ' . $_GET['sort']</code>, kẻ tấn công gửi <code>sort=id; DROP TABLE san_pham</code> là có thể phá cơ sở dữ liệu.</p>
+<p>Giải pháp là <code>match</code>: chỉ <strong>bốn</strong> chuỗi SQL cố định do lập trình viên viết sẵn được phép xuất hiện, mọi giá trị khác rơi vào <code>default</code>. Dữ liệu người dùng không bao giờ trở thành SQL, nó chỉ được dùng để <em>chọn</em> một trong bốn chuỗi đã có.</p>
+<p><strong><code>$tu_khoa</code> an toàn dù nối chuỗi <code>%</code>.</strong> Dấu <code>%</code> được nối vào <em>giá trị tham số</em>, không nối vào câu SQL. PDO vẫn truyền nó như một chuỗi dữ liệu bình thường.</p>
+<h3 id="84-bang-tong-hop-cac-ky-thuat-bao-mat-a-ap-dung">8.4. Bảng tổng hợp các kỹ thuật bảo mật đã áp dụng</h3>
+<table>
+<thead>
+<tr>
+<th>Nguy cơ</th>
+<th>Cách phòng</th>
+<th>Vị trí trong code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL Injection qua giá trị</td>
+<td>PDO prepared statement, placeholder <code>?</code></td>
+<td>Toàn bộ truy vấn</td>
+</tr>
+<tr>
+<td>SQL Injection qua <code>ORDER BY</code></td>
+<td>Whitelist bằng <code>match</code></td>
+<td><code>index.php</code></td>
+</tr>
+<tr>
+<td>XSS</td>
+<td><code>htmlspecialchars()</code> trong hàm <code>e()</code></td>
+<td>Mọi chỗ in ra HTML</td>
+</tr>
+<tr>
+<td>Người dùng tự đặt giá</td>
+<td>Session chỉ lưu id + số lượng, giá đọc từ CSDL</td>
+<td><code>functions.php</code></td>
+</tr>
+<tr>
+<td>Người dùng sửa id trong form</td>
+<td>Kiểm tra sản phẩm tồn tại, đang bán, còn hàng</td>
+<td><code>cart.php</code></td>
+</tr>
+<tr>
+<td>Bỏ qua validate của trình duyệt</td>
+<td>Kiểm tra lại toàn bộ ở phía server</td>
+<td><code>cart.php</code>, <code>san-pham-form.php</code></td>
+</tr>
+<tr>
+<td>Tạo đơn trùng khi F5</td>
+<td>POST-Redirect-GET</td>
+<td><code>chuyen_trang()</code></td>
+</tr>
+<tr>
+<td>Tồn kho âm khi mua đồng thời</td>
+<td>Điều kiện <code>so_luong_ton &gt;= ?</code> trong <code>UPDATE</code></td>
+<td><code>cart.php</code></td>
+</tr>
+<tr>
+<td>Xóa dữ liệu bằng link GET</td>
+<td>Chức năng xóa chỉ nhận POST</td>
+<td><code>admin/san-pham.php</code></td>
+</tr>
+<tr>
+<td>Lộ thông tin hệ thống khi lỗi</td>
+<td>Chi tiết lỗi chỉ ghi log, người dùng thấy thông báo chung</td>
+<td><code>config/db.php</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="9-kiem-thu">9. KIỂM THỬ</h2>
+<h3 id="91-phuong-phap">9.1. Phương pháp</h3>
+<p>Kiểm thử thủ công theo từng chức năng, kết hợp kiểm tra trực tiếp trong cơ sở dữ liệu sau mỗi thao tác ghi. Mỗi trường hợp đều kiểm cả <strong>luồng đúng</strong> và <strong>luồng sai</strong> (dữ liệu không hợp lệ, vi phạm ràng buộc).</p>
+<h3 id="92-ket-qua-kiem-thu">9.2. Kết quả kiểm thử</h3>
+<table>
+<thead>
+<tr>
+<th>TT</th>
+<th>Trường hợp kiểm thử</th>
+<th>Kết quả mong đợi</th>
+<th>Kết quả thực tế</th>
+<th>Đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mở trang chủ</td>
+<td>Hiện 8 sản phẩm, không lỗi PHP</td>
+<td>Đúng, 8 sản phẩm, 6 nhãn giảm giá</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tìm kiếm theo tên</td>
+<td>Chỉ hiện sản phẩm khớp</td>
+<td>Đúng, số đếm cập nhật</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lọc theo thương hiệu</td>
+<td>Chỉ hiện sản phẩm của hãng đã chọn</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sắp xếp theo giá tăng</td>
+<td>Danh sách theo giá từ thấp đến cao</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Thêm sản phẩm vào giỏ</td>
+<td>Badge tăng, quay lại trang chủ, hiện thông báo</td>
+<td>Đúng, badge = 1</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Thêm 2 sản phẩm khác nhau</td>
+<td>Giỏ có 2 dòng, tổng đúng</td>
+<td>Đúng, tổng 49.056.000 đ</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tính giá sau giảm</td>
+<td>TV001 giá 13.990.000 giảm 10% → 12.591.000</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sửa số lượng trong giỏ</td>
+<td>Thành tiền và tổng cập nhật</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sửa số lượng về 0</td>
+<td>Dòng bị xóa khỏi giỏ</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Xóa một dòng khỏi giỏ</td>
+<td>Dòng mất, tổng giảm tương ứng</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Đặt hàng với SĐT <code>123</code></td>
+<td>Bị chặn, không tạo hóa đơn</td>
+<td>Đúng, hiện thông báo lỗi, số hóa đơn không tăng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Đặt hàng bỏ trống họ tên</td>
+<td>Bị chặn</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Đặt hàng với email sai định dạng</td>
+<td>Bị chặn</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Đặt hàng đúng thông tin</td>
+<td>Sinh mã đơn, ghi 2 bảng, trừ kho, xóa giỏ</td>
+<td>Đúng, mã <code>HD20260827002</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Kiểm <code>chi_tiet_don_hang</code> sau đặt</td>
+<td>Mỗi sản phẩm một dòng, <code>don_gia</code> là giá sau giảm</td>
+<td>Đúng, TV001 lưu 12.591.000</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Kiểm tồn kho sau đặt</td>
+<td>Giảm đúng số lượng</td>
+<td>Đúng, TV001 từ 12 → 11, TV005 từ 30 → 29</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>17</td>
+<td>F5 sau khi đặt hàng</td>
+<td>Không tạo đơn trùng</td>
+<td>Đúng, nhờ POST-Redirect-GET</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Mở trang quản lý sản phẩm</td>
+<td>Hiện 8 sản phẩm với nút Sửa, Xóa</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Thêm sản phẩm mới</td>
+<td>Lưu vào CSDL</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Nhập giá <code>5.500.000</code></td>
+<td>Lưu thành <code>5500000</code></td>
+<td>Đúng, dấu chấm được bỏ</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Thêm sản phẩm trùng mã</td>
+<td>Bị chặn, chỉ còn 1 dòng trong CSDL</td>
+<td>Đúng, hiện lỗi dưới ô mã</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Sửa sản phẩm</td>
+<td>Cập nhật đúng các trường đã đổi</td>
+<td>Đúng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Xóa sản phẩm chưa có trong đơn</td>
+<td>Xóa cứng khỏi CSDL</td>
+<td>Đúng, còn 0 dòng</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Xóa sản phẩm đã có trong đơn</td>
+<td>Chuyển sang ẩn, giữ lịch sử đơn hàng</td>
+<td>Đúng, <code>trang_thai = 0</code>, chi tiết đơn còn nguyên</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Kiểm tra cú pháp toàn bộ file PHP</td>
+<td>Không lỗi cú pháp</td>
+<td>Đúng, 9/9 file <code>No syntax errors</code></td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tổng kết: 25/25 trường hợp đạt.</strong></p>
+<h3 id="93-kiem-tra-cu-phap-bang-cong-cu">9.3. Kiểm tra cú pháp bằng công cụ</h3>
+<p>Toàn bộ file PHP được kiểm bằng <code>php -l</code> (lint):</p>
+<pre><code class="language-bash">for f in $(find . -name &quot;*.php&quot;); do php -l &quot;$f&quot;; done
+</code></pre>
+<p>Kết quả: 9/9 file trả về <code>No syntax errors detected</code>.</p>
+<h3 id="94-loi-phat-hien-trong-qua-trinh-phat-trien-va-cach-xu-ly">9.4. Lỗi phát hiện trong quá trình phát triển và cách xử lý</h3>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Nguyên nhân</th>
+<th>Cách sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giỏ hàng tự trống sau một lúc</td>
+<td>Session lưu chung thư mục với phpMyAdmin, <code>gc_maxlifetime</code> mặc định 24 phút nên bị dọn rác</td>
+<td>Đặt <code>session_save_path()</code> riêng cho project, tăng <code>gc_maxlifetime</code> lên 3 giờ, đổi <code>session.name</code> thành <code>TIVISHOP_SID</code></td>
+</tr>
+<tr>
+<td>Thêm vào giỏ xong nhảy sang trang có form nhận hàng, gây hiểu nhầm là đã đặt hàng</td>
+<td>Thiết kế luồng chưa hợp lý</td>
+<td>Sau khi thêm thì ở lại trang chủ, chỉ tăng badge và hiện thông báo</td>
+</tr>
+<tr>
+<td>Ảnh sản phẩm không hiện</td>
+<td>CSDL trỏ tới file <code>.jpg</code> chưa tồn tại</td>
+<td>Tạo 8 ảnh SVG minh họa, cập nhật cả CSDL và file <code>.sql</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="10-han-che-va-huong-phat-trien">10. HẠN CHẾ VÀ HƯỚNG PHÁT TRIỂN</h2>
+<h3 id="101-han-che-hien-tai">10.1. Hạn chế hiện tại</h3>
+<p><strong>Chưa có đăng nhập cho trang quản trị.</strong> Đây là hạn chế lớn nhất. Thư mục <code>admin/</code> hiện ai biết địa chỉ cũng vào được và thêm, sửa, xóa sản phẩm. Đề bài giữa kỳ không yêu cầu chức năng đăng nhập, nhưng một website thật không thể thiếu.</p>
+<p><strong>Chưa có trang chi tiết sản phẩm.</strong> Mô tả sản phẩm đã lưu trong CSDL (<code>san_pham.mo_ta</code>) nhưng chưa có trang riêng để hiển thị đầy đủ.</p>
+<p><strong>Chưa phân trang.</strong> Trang chủ tải toàn bộ sản phẩm đang bán. Với 8 sản phẩm thì không sao, nhưng vài trăm sản phẩm sẽ chậm và trang quá dài.</p>
+<p><strong>Upload ảnh còn thủ công.</strong> Hiện phải copy file ảnh vào <code>assets/img/</code> rồi gõ tên file vào form. Chưa có chức năng chọn file từ máy.</p>
+<p><strong>Mã hóa đơn sinh bằng cách đếm số đơn trong ngày.</strong> Với một người dùng thì đúng, nhưng nhiều người đặt cùng lúc có thể sinh trùng số.</p>
+<p><strong>Chưa quản lý đơn hàng.</strong> Đơn hàng được ghi vào CSDL nhưng chưa có giao diện để cửa hàng xem và đổi trạng thái (<code>CHO_XU_LY</code> → <code>DA_XAC_NHAN</code> → <code>DA_GIAO</code>). Cột <code>trang_thai</code> đã thiết kế sẵn cho việc này.</p>
+<p><strong>Chưa có thống kê.</strong> Chưa có báo cáo doanh thu, sản phẩm bán chạy.</p>
+<p><strong>Chưa thanh toán trực tuyến, chưa gửi email xác nhận.</strong></p>
+<h3 id="102-huong-phat-trien">10.2. Hướng phát triển</h3>
+<p><strong>Ưu tiên cao (cần cho bài tập lớn):</strong></p>
+<ol>
+<li><strong>Đăng nhập quản trị</strong> — thêm bảng <code>tai_khoan</code>, dùng <code>password_hash()</code> và <code>password_verify()</code> của PHP, kiểm tra session ở đầu mỗi trang trong <code>admin/</code>.</li>
+<li><strong>Quản lý đơn hàng</strong> — danh sách đơn, xem chi tiết, đổi trạng thái.</li>
+<li><strong>Thống kê</strong> — doanh thu theo ngày/tháng, sản phẩm bán chạy. Dữ liệu đã có sẵn nhờ <code>chi_tiet_don_hang.thanh_tien</code>.</li>
+<li><strong>Trang chi tiết sản phẩm</strong> — hiển thị <code>mo_ta</code>, ảnh lớn, sản phẩm liên quan.</li>
+</ol>
+<p><strong>Ưu tiên trung bình:</strong></p>
+<ol start="5">
+<li><strong>Phân trang</strong> bằng <code>LIMIT</code>/<code>OFFSET</code>.</li>
+<li><strong>Upload ảnh</strong> bằng <code>&lt;input type="file"&gt;</code>, kiểm tra đuôi file và MIME type để không cho upload file thực thi.</li>
+<li><strong>Sinh mã hóa đơn an toàn</strong> bằng bảng sequence hoặc dùng chính <code>AUTO_INCREMENT</code>.</li>
+</ol>
+<p><strong>Ưu tiên thấp:</strong></p>
+<ol start="8">
+<li>Tài khoản khách hàng, lịch sử mua hàng.</li>
+<li>Thanh toán trực tuyến (VNPay, MoMo).</li>
+<li>Gửi email xác nhận đơn hàng.</li>
+<li>Đánh giá và bình luận sản phẩm.</li>
+</ol>
+<hr>
+<div style="page-break-after: always;"></div>
+
+<h2 id="11-ket-luan">11. KẾT LUẬN</h2>
+<p>Đề tài đã hoàn thành <strong>đủ ba yêu cầu</strong> của bài kiểm tra giữa kỳ:</p>
+<ol>
+<li><strong>Cơ sở dữ liệu ba bảng</strong> — <code>san_pham</code>, <code>hoa_don</code>, <code>chi_tiet_don_hang</code>, có quan hệ khóa ngoại đầy đủ và dữ liệu mẫu.</li>
+<li><strong>Giao diện trang chủ và giỏ hàng</strong> — trang chủ có tìm kiếm, lọc, sắp xếp; giỏ hàng có sửa số lượng, xóa dòng và đặt hàng hoàn chỉnh ghi vào cơ sở dữ liệu.</li>
+<li><strong>Chức năng thêm, sửa, xóa sản phẩm</strong> — kèm kiểm tra dữ liệu phía server, chặn trùng mã và bảo vệ lịch sử đơn hàng khi xóa.</li>
+</ol>
+<p>Tổng khối lượng: khoảng <strong>1.832 dòng</strong>, trong đó <strong>1.349 dòng PHP</strong>, 258 dòng CSS và 118 dòng SQL. Toàn bộ 9 file PHP không có lỗi cú pháp, và 25/25 trường hợp kiểm thử đều đạt.</p>
+<p>Về mặt kỹ thuật, đề tài không chỉ dừng ở việc "chạy được" mà chú ý tới các vấn đề thực tế của một website bán hàng: chống SQL Injection và XSS một cách hệ thống, dùng transaction để bảo đảm toàn vẹn dữ liệu khi ghi đơn, chống tồn kho âm khi có nhiều người mua đồng thời, chống tạo đơn trùng khi người dùng bấm F5, và không cho người dùng can thiệp giá qua session.</p>
+<p>Quá trình thực hiện cũng gặp và xử lý được những vấn đề không lường trước, đáng ghi nhận nhất là lỗi giỏ hàng tự trống do session bị bộ dọn rác của PHP xóa — một lỗi khó đoán vì nó chỉ xuất hiện sau một khoảng thời gian, và chỉ tìm ra khi kiểm tra trực tiếp các file session trên đĩa.</p>
+<p>Kiến thức thu được: cách tổ chức một ứng dụng PHP nhiều trang, cơ chế session và vòng đời request–response, truy vấn tham số hóa với PDO, transaction trong MySQL, và cách thiết kế cơ sở dữ liệu sao cho dữ liệu lịch sử không bị thay đổi khi dữ liệu hiện tại thay đổi.</p>
+<hr>
+<h2 id="12-tai-lieu-tham-khao">12. TÀI LIỆU THAM KHẢO</h2>
+<ol>
+<li>PHP Documentation — <em>PDO (PHP Data Objects)</em>. <a href="https://www.php.net/manual/en/book.pdo.php">https://www.php.net/manual/en/book.pdo.php</a></li>
+<li>PHP Documentation — <em>Session Handling</em>. <a href="https://www.php.net/manual/en/book.session.php">https://www.php.net/manual/en/book.session.php</a></li>
+<li>PHP Documentation — <em>Built-in web server</em>. <a href="https://www.php.net/manual/en/features.commandline.webserver.php">https://www.php.net/manual/en/features.commandline.webserver.php</a></li>
+<li>MySQL 8.0 Reference Manual — <em>InnoDB and the ACID Model</em>. <a href="https://dev.mysql.com/doc/refman/8.0/en/mysql-acid.html">https://dev.mysql.com/doc/refman/8.0/en/mysql-acid.html</a></li>
+<li>MySQL 8.0 Reference Manual — <em>Numeric Data Types</em>. <a href="https://dev.mysql.com/doc/refman/8.0/en/numeric-types.html">https://dev.mysql.com/doc/refman/8.0/en/numeric-types.html</a></li>
+<li>OWASP — <em>SQL Injection Prevention Cheat Sheet</em>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</a></li>
+<li>OWASP — <em>Cross Site Scripting Prevention Cheat Sheet</em>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html</a></li>
+<li>MDN Web Docs — <em>CSS Grid Layout</em>. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout</a></li>
+<li>MAMP Documentation. <a href="https://documentation.mamp.info/">https://documentation.mamp.info/</a></li>
+</ol>
+<hr>
+<h2 id="13-link-code">13. LINK CODE</h2>
+<p><strong>Mã nguồn:</strong> <em>(điền link GitHub sau khi đẩy code lên)</em></p>
+<p>Cấu trúc repository giống mục 4.2. File <code>README.md</code> trong repository chứa hướng dẫn triển khai chi tiết.</p>
+<p><strong>Cách chạy nhanh:</strong></p>
+<pre><code class="language-bash">git clone &lt;link-repository&gt;
+cp -R web-ban-tivi /Applications/MAMP/htdocs/
+bash /Applications/MAMP/htdocs/web-ban-tivi/chay.sh
+# Import database/tivi_db.sql qua phpMyAdmin tại http://localhost:8001
+# Mở http://localhost:8000/web-ban-tivi/
+</code></pre>
+<hr>
+<p><em>Hết báo cáo.</em></p>
+</body></html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="man" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0072CE"/>
+      <stop offset="100%" stop-color="#004E8C"/>
+    </linearGradient>
+    <linearGradient id="vien" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a4a4a"/>
+      <stop offset="100%" stop-color="#222222"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#fafafa"/>
+  <path d="M186 194 L214 194 L240 220 L160 220 Z" fill="#3a3a3a"/>
+  <rect x="156" y="220" width="88" height="7" rx="3.5" fill="#2a2a2a"/>
+  <rect x="100" y="78" width="200" height="116" rx="7" fill="url(#vien)"/>
+  <rect x="107" y="85" width="186" height="102" rx="3" fill="url(#man)"/>
+  <text x="200" y="136" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="1">CASPER</text>
+  <text x="200" y="160" font-family="Helvetica,Arial,sans-serif" font-size="15" fill="#ffffff" opacity="0.85" text-anchor="middle">32&quot; &#183; HD</text>
+  <circle cx="200" cy="190" r="2" fill="#7cf27c" opacity="0.9"/>
+</svg>

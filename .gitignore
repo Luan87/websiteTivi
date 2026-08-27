@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# File lock tạm của Microsoft Word khi đang mở file .doc
+~$*
+
+# Session runtime của giỏ hàng — dữ liệu của từng người dùng, không phải mã nguồn.
+# Thư mục phải TỒN TẠI để PHP ghi được, nên giữ .gitkeep và bỏ qua phần còn lại.
+tmp/session/*
+!tmp/session/.gitkeep
+
+# Log
+*.log
